@@ -29,7 +29,7 @@ RETURNING paper_id, title;
 -- A4. UPDATE a reading status
 UPDATE library_papers
 SET reading_status = 'completed'
-WHERE user_id = 1 AND paper_id = 6;
+WHERE user_id = 1 AND paper_i;d = 6
 
 -- =====================================================================
 -- PART B : SELECT, WHERE, ORDER BY
