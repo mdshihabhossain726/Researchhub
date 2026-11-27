@@ -1,73 +1,49 @@
 # ResearchHub Desktop App
 
-A small desktop interface (Python + Tkinter) for the ResearchHub PostgreSQL database.
-The app stores nothing itself: every action runs SQL against the database, so it
-shows the tables, views, functions, procedure and triggers working together.
+A PyQt6 desktop interface for the ResearchHub PostgreSQL database. The app stores
+nothing itself: every action runs SQL, so the tables, views, functions, procedure and
+triggers are doing the work.
 
-## Setup
+For full project documentation see the [main README](../README.md).
 
-1. Create the database and run SQL scripts `01` to `04` first (see `../README.md`).
-   Script `02` (sample data) is optional but recommended.
-2. Install Python 3.8 or later. Tkinter comes with the Windows and macOS installers.
-   On Linux: `sudo apt install python3-tk`.
-3. Install the PostgreSQL driver:
+## Quick start
 
-   ```
-   pip install -r requirements.txt
-   ```
-
-4. Start the app from this folder:
-
-   ```
-   python researchhub_app.py
-   ```
-
-5. In the connection window enter your PostgreSQL host, port, database (`researchhub`),
-   user and password (the same ones you use in pgAdmin 4).
-
-## Keeping the password out of GitHub (.env)
-
-1. In the `app` folder, copy `.env.example` and name the copy `.env`.
-2. Open `.env` and put your own PostgreSQL password after `PGPASSWORD=`.
-3. Run `pip install -r requirements.txt` again (it now includes `python-dotenv`).
-4. Start the app. If the `.env` values are correct it connects directly, without the connection window. If they are wrong, the connection window opens as usual.
-
-The `.gitignore` file in the project root already excludes `.env`, so your password is not uploaded when you push the repository. Only `.env.example` (with a fake password) is shared.
-
-If a real password was ever committed, changing the password is the safe fix, because deleting the file later does not remove it from Git history.
-
-## What each tab does
-
-| Tab | Features | Database objects used |
-|---|---|---|
-| Papers | Search by title/author/topic, add, edit, delete, details, save to library, review, note | `papers`, `authors`, `topics`, junction tables, `v_paper_details`, `fn_citation_count`, `fn_average_rating` |
-| My Library | Saved papers of the current user, change reading status, remove | `library_papers`, `v_user_library`, `sp_add_to_library`, `fn_user_library_count` |
-| Reviews & Notes | Create, edit and delete reviews and notes | `literature_reviews`, `paper_notes`, trigger `trg_paper_notes_updated_at` |
-| Citations | Add and delete citations, citation statistics | `citations`, `v_paper_citation_stats`, trigger `trg_citations_validate` |
-| Authors & Topics | Manage authors and topics | `authors`, `topics` |
-| Reports | Nine ready-made reports | GROUP BY, HAVING, LEFT JOIN, subqueries |
-| (header) | Choose the current user, create a new user | `users` |
-
-## Things worth showing in the demo
-
-- Add a citation where an older paper cites a newer one: the **trigger** rejects it and the message appears in a dialog.
-- Add a paper with a year of 3000 or a duplicate email for a user: the **CHECK / UNIQUE constraints** reject it.
-- Edit a note, then look at the *Updated At* column: the **trigger** refreshed it.
-- Change a paper's reading status in *My Library*: it calls the **procedure** `sp_add_to_library`.
-
-## Optional: make a standalone .exe (Windows)
-
-```
-pip install pyinstaller
-pyinstaller --onefile --windowed researchhub_app.py
+```bash
+pip install -r requirements.txt
+cp .env.example .env        # Windows: copy .env.example .env
+# edit .env and set PGPASSWORD
+python researchhub_app.py
 ```
 
-The executable appears in the `dist` folder.
+- Run `01_schema.sql` to `04_functions_triggers.sql`, then `06_accounts.sql`, in the
+  `researchhub` database (see the main README). `02_sample_data.sql` is optional.
+- Uses PyQt6 (installed by `requirements.txt`). Python 3.9 or later.
+- Without a `.env` password the app asks for connection details in a window.
+- **Accounts:** *Sign up* asks for name, email, password and role, then emails a 6-digit code
+  (valid 15 minutes, 5 tries). *Sign in* uses email and password. Set the `SMTP_*` values in `.env` first.
+  Old users created before this version (for example the sample users) can claim their account by
+  signing up with the same email; their data is kept.
+- `.env` is git-ignored, so your password never reaches GitHub. Only `.env.example` is shared.
 
 ## Files
 
 | File | Purpose |
 |---|---|
-| `researchhub_app.py` | The Tkinter user interface |
+| `researchhub_app.py` | Startup and main window |
+| `ui_auth.py` | Sign in, sign up and email code screen |
+| `ui_tabs.py` | All main tabs |
+| `ui_common.py` | Tables, forms, buttons and messages |
+| `ui_theme.py` | Colours and the style sheet |
 | `db.py` | Database access layer (psycopg2) |
-| `requirements.txt` | Python dependency |
+| `requirements.txt` | Python dependencies |
+| `accounts.py` | Password hashing, verification codes, sending the email |
+| `.env.example` | Settings template (fake values) |
+
+## Windows executable (optional)
+
+```bash
+pip install pyinstaller
+pyinstaller --onefile --windowed researchhub_app.py
+```
+
+The `.exe` appears in `dist/`.
