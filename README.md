@@ -2,14 +2,18 @@
 
 <img src="assets/banner.svg" alt="ResearchHub: Research Paper Management System" width="100%">
 
-A relational database project for storing, organizing, searching and managing academic research papers, with a simple desktop interface.
+<br>
+
+**A relational database project for storing, searching and managing academic research papers, with a clean desktop interface.**
 
 ![PostgreSQL](https://img.shields.io/badge/PostgreSQL-316192?style=for-the-badge&logo=postgresql&logoColor=white)
 ![SQL](https://img.shields.io/badge/SQL-PL%2FpgSQL-1B3F8F?style=for-the-badge)
 ![Python](https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white)
-![Tkinter](https://img.shields.io/badge/GUI-Tkinter-4B8BBE?style=for-the-badge)
+![PyQt6](https://img.shields.io/badge/GUI-PyQt6-41CD52?style=for-the-badge&logo=qt&logoColor=white)
 
-**Course:** Database Systems Lab (CSE 208) · Bangladesh University of Business & Technology (BUBT)
+**Database Systems Lab (CSE 208) · Bangladesh University of Business & Technology (BUBT)**
+
+[Features](#-features) · [Screenshots](#-screenshots) · [Quick start](#-quick-start) · [Database design](#-database-design) · [Author](#-author)
 
 </div>
 
@@ -17,47 +21,58 @@ A relational database project for storing, organizing, searching and managing ac
 
 ## 📖 About
 
-ResearchHub keeps everything about research papers in one structured place: papers, authors, topics, personal reading libraries, literature reviews, citations and notes. The focus of the project is **relational database design and SQL implementation**; the desktop app is a small front end that shows the database at work.
+ResearchHub keeps research papers, authors, topics, personal reading libraries, literature reviews, citations and notes in one structured place. The focus is **relational database design and SQL**. The desktop app is a small front end that shows the database at work: every button runs SQL.
 
-## ✨ Key Features
+## ✨ Features
 
-| Feature | What it does |
-|---|---|
-| 👤 User Management | Users with roles: student, researcher or faculty |
-| 📄 Paper Management | Add, edit, delete and search papers |
-| ✍️ Author Management | Authors linked to papers in order |
-| 🏷️ Topic Management | Classify papers under one or more topics |
-| 📚 Personal Library | Save papers and track status: to read, reading, completed |
-| 🔗 Citation Management | Record which paper cites which; a paper cannot cite a later-published paper |
-| 📝 Literature Reviews | Short review and a 1 to 5 rating per paper |
-| 🗒️ Personal Notes | Private notes per paper with an automatic "updated at" time |
-| 📊 Reports | Ready-made reports using GROUP BY, HAVING, joins and subqueries |
+| | Feature | What it does |
+|---|---|---|
+| 👤 | **Accounts** | Sign up with an emailed 6-digit code, sign in with a password |
+| 📄 | **Papers** | Add, edit, delete, search by title or author, filter by topic, view details |
+| ✍️ | **Authors** | Authors linked to each paper in order; matched by name |
+| 🏷️ | **Topics** | Classify papers under one or more topics |
+| 📚 | **My Library** | Save papers and track progress: to read, reading, completed |
+| 🔗 | **Citations** | Record who cites whom. A paper cannot cite a later-published one |
+| 📝 | **Reviews & Notes** | A 1 to 5 rating and review per paper, plus private notes |
+| 📊 | **Reports** | Nine ready-made reports using GROUP BY, HAVING, joins and subqueries |
 
-## 🛠️ Tech Stack
+## 🖼️ Screenshots
 
-| Tool | Use |
+<div align="center">
+
+<img src="docs/screenshots/papers.png" alt="Papers tab" width="49%">
+<img src="docs/screenshots/library.png" alt="My Library tab" width="49%">
+
+<img src="docs/screenshots/citations.png" alt="Citations tab" width="49%">
+<img src="docs/screenshots/reports.png" alt="Reports tab" width="49%">
+
+</div>
+
+## 🛠️ Tech stack
+
+| Tool | Role |
 |---|---|
 | **PostgreSQL** | Relational database |
-| **pgAdmin 4** | Database administration, SQL execution, ER diagram |
-| **SQL and PL/pgSQL** | Tables, queries, views, indexes, functions, procedure, triggers |
-| **Python, Tkinter, psycopg2** | Desktop interface connected to the database |
+| **pgAdmin 4** | Administration, SQL execution, ER diagram |
+| **SQL & PL/pgSQL** | Tables, views, indexes, functions, a procedure and triggers |
+| **Python, PyQt6, psycopg2** | Desktop interface connected to the database |
 
-## 🗄️ Database Design
+## 🗄️ Database design
 
-The database has **10 tables**. Many-to-many relationships are resolved with junction tables, and the design follows third normal form (3NF).
+The database has **10 tables** in third normal form (3NF). Many-to-many relationships use junction tables.
 
 | Table | Purpose |
 |---|---|
 | `users` | Registered users |
-| `papers` | Research paper details |
+| `papers` | Paper details |
 | `authors` | Author information |
-| `paper_authors` | Papers ↔ authors (many-to-many), with author order |
+| `paper_authors` | Papers ↔ authors, with author order |
 | `topics` | Research topics |
-| `paper_topics` | Papers ↔ topics (many-to-many) |
+| `paper_topics` | Papers ↔ topics |
 | `library_papers` | Papers saved by each user, with reading status |
 | `literature_reviews` | A user's review and rating of a paper |
-| `citations` | Which paper cites which paper (self-referencing) |
-| `paper_notes` | A user's personal notes on a paper |
+| `citations` | Which paper cites which (self-referencing) |
+| `paper_notes` | A user's private notes on a paper |
 
 ```mermaid
 erDiagram
@@ -77,94 +92,91 @@ erDiagram
 
 **Database objects:** 4 views, 8 indexes, 3 functions, 1 stored procedure and 2 triggers.
 
-## 📂 Project Structure
+**Triggers:**
+- `trg_paper_notes_updated_at` refreshes `updated_at` whenever a note is edited.
+- `trg_citations_validate` rejects a citation to a paper published in a later year.
 
-```
-Researchhub/
-├── 01_schema.sql              # 10 tables, keys and constraints
-├── 02_sample_data.sql         # sample data for every table
-├── 03_views_indexes.sql       # views and indexes
-├── 04_functions_triggers.sql  # functions, procedure, triggers
-├── 05_queries_and_tests.sql   # demo queries and constraint tests
-├── assets/
-│   └── banner.svg             # README banner
-├── .gitignore
-├── README.md
-└── app/                       # desktop application
-    ├── researchhub_app.py
-    ├── db.py
-    ├── requirements.txt
-    ├── .env.example
-    └── README.md
-```
-
-## 🚀 Getting Started
+## 🚀 Quick start
 
 ### 1. Set up the database
 
 1. Install PostgreSQL and pgAdmin 4.
-2. In pgAdmin 4, create a database named `researchhub`.
-3. Open the Query Tool on that database and run the files **in this order**:
+2. Create a database named `researchhub`.
+3. Open the Query Tool on it and run these files **in order**:
 
-   | Order | File |
-   |---|---|
-   | 1 | `01_schema.sql` |
-   | 2 | `02_sample_data.sql` |
-   | 3 | `03_views_indexes.sql` |
-   | 4 | `04_functions_triggers.sql` |
+   | Order | File | Required |
+   |---|---|---|
+   | 1 | `01_schema.sql` | ✅ |
+   | 2 | `02_sample_data.sql` | optional, recommended |
+   | 3 | `03_views_indexes.sql` | ✅ |
+   | 4 | `04_functions_triggers.sql` | ✅ |
+   | 5 | `06_accounts.sql` | ✅ for sign up / sign in |
 
-4. `05_queries_and_tests.sql` is optional. It contains demo queries; run them one at a time.
+   `05_queries_and_tests.sql` holds demo queries. Run them one at a time.
+   (Order 5 is `06_accounts.sql`, which adds password sign-in and email verification.)
 
 ### 2. Run the desktop app
 
-Requires Python 3.8 or later. In a terminal:
+Requires Python 3.9 or later.
 
 ```bash
 git clone https://github.com/mdshihabhossain726/Researchhub.git
 cd Researchhub/app
 pip install -r requirements.txt
+cp .env.example .env          # Windows: copy .env.example .env
 ```
 
-Create your own `.env` file from the example and put in your PostgreSQL password:
-
-```bash
-copy .env.example .env      # Windows
-cp .env.example .env        # macOS / Linux
-```
-
-Then start the app:
+Open `.env` and set `PGPASSWORD`. Then start the app:
 
 ```bash
 python researchhub_app.py
 ```
 
-> 🔒 The real `.env` file is listed in `.gitignore` and is never uploaded. Only `.env.example` (with a fake password) is shared. If `.env` is missing, the app shows a connection window instead.
+> 🔒 `.env` is git-ignored, so your passwords never reach GitHub. Only `.env.example` (with fake values) is shared. Without a `.env` password the app asks for connection details in a window.
 
-More details are in [`app/README.md`](app/README.md).
+**Email setup (for Sign up):** fill the `SMTP_*` lines in `.env`. A Gmail App Password works well. Without them, Sign up shows a clear message and Sign in still works for verified accounts.
 
-## 🧠 SQL Concepts Demonstrated
+## 🧠 SQL concepts demonstrated
 
 | Concept | Where |
 |---|---|
-| Table creation, primary and foreign keys, UNIQUE, CHECK | `01_schema.sql` |
+| Tables, primary and foreign keys, UNIQUE, CHECK | `01_schema.sql` |
 | INSERT, UPDATE, DELETE | `02_sample_data.sql`, `05_queries_and_tests.sql` |
 | SELECT with WHERE and ORDER BY | `05_queries_and_tests.sql` |
 | INNER JOIN and LEFT JOIN | `05_queries_and_tests.sql` |
-| GROUP BY, HAVING and aggregate functions | `05_queries_and_tests.sql` |
+| GROUP BY, HAVING, aggregates | `05_queries_and_tests.sql` |
 | Subqueries | `05_queries_and_tests.sql` |
 | Views and indexes | `03_views_indexes.sql` |
 | Functions, procedure and triggers (PL/pgSQL) | `04_functions_triggers.sql` |
 
-**Triggers:**
-- `trg_paper_notes_updated_at` refreshes `updated_at` whenever a note is edited.
-- `trg_citations_validate` rejects a citation to a paper published in a later year.
+## 📂 Project structure
+
+```
+Researchhub/
+├── 01_schema.sql              # tables, keys and constraints
+├── 02_sample_data.sql         # sample data
+├── 03_views_indexes.sql       # views and indexes
+├── 04_functions_triggers.sql  # functions, procedure, triggers
+├── 05_queries_and_tests.sql   # demo queries and constraint tests
+├── 06_accounts.sql            # password and email verification tables
+├── assets/
+│   └── banner.svg
+├── docs/screenshots/          # app screenshots for this README
+└── app/                       # desktop application
+    ├── researchhub_app.py     # startup and main window
+    ├── ui_auth.py, ui_tabs.py, ui_common.py, ui_theme.py  # PyQt6 interface
+    ├── db.py                  # database access layer
+    ├── requirements.txt
+    ├── .env.example
+    └── README.md
+```
 
 ## ⚠️ Limitations
 
-- A simple desktop interface, not a web application.
-- Only paper details (title, abstract, year, authors, topics) are stored. PDF files are not uploaded or stored.
+- A desktop interface, not a web application.
+- Paper details only (title, abstract, year, authors, topics). PDF files are not stored.
 - Citations are entered manually; there is no external API integration.
-- No recommendation, machine learning or advanced analytics features.
+- No recommendation or machine-learning features.
 
 ## 📝 Notes
 
@@ -181,17 +193,15 @@ B.Sc. in CSE, Bangladesh University of Business & Technology (BUBT)
 
 ---
 
-## 🤝 Connect With Me
-
 <div align="center">
+
+### 🤝 Connect with me
 
 [![GitHub](https://img.shields.io/badge/GitHub-mdshihabhossain726-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/mdshihabhossain726)
 [![Email](https://img.shields.io/badge/Email-mdshihabhossain726%40gmail.com-D14836?style=for-the-badge&logo=gmail&logoColor=white)](mailto:mdshihabhossain726@gmail.com)
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-Md%20Shihab%20Hossain-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/mdshihabhossain726/)
 [![Website](https://img.shields.io/badge/Website-Visit%20Anytime-4285F4?style=for-the-badge&logo=googlechrome&logoColor=white)](https://mdshihabhossain726.github.io/)
 
-<br>
-
-Made as a Database Systems Lab project 🎓
+<sub>Made as a Database Systems Lab project 🎓</sub>
 
 </div>
