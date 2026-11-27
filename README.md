@@ -40,12 +40,12 @@ ResearchHub keeps research papers, authors, topics, personal reading libraries, 
 
 <div align="center">
 
-<img src="docs/screenshots/login.png" alt="Log In tab" width="49%">
-<img src="docs/screenshots/papers.png" alt="Papers tab" width="49%">
-<img src="docs/screenshots/library.png" alt="My Library tab" width="49%">
+<img src="docs/screenshots/login.PNG" alt="Log In tab" width="49%">
+<img src="docs/screenshots/papers.PNG" alt="Papers tab" width="49%">
+<img src="docs/screenshots/library.PNG" alt="My Library tab" width="49%">
 
-<img src="docs/screenshots/citations.png" alt="Citations tab" width="49%">
-<img src="docs/screenshots/reports.png" alt="Reports tab" width="49%">
+<img src="docs/screenshots/citations.PNG" alt="Citations tab" width="49%">
+<img src="docs/screenshots/reports.PNG" alt="Reports tab" width="49%">
 
 </div>
 
